@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Hello World</title>
+  <link rel="stylesheet" href="styles.css">
   <style>
     :root {
       color-scheme: dark;
@@ -122,6 +123,39 @@
       box-shadow: 0 0 14px #34d399;
     }
 
+    .site-nav {
+      position: fixed;
+      z-index: 10;
+      top: 1.25rem;
+      left: 50%;
+      display: flex;
+      gap: 0.25rem;
+      transform: translateX(-50%);
+      padding: 0.35rem;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 999px;
+      background: rgba(9, 11, 24, 0.72);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+      backdrop-filter: blur(14px);
+    }
+
+    .site-nav a {
+      min-width: 5.25rem;
+      padding: 0.55rem 0.8rem;
+      border-radius: 999px;
+      color: var(--muted);
+      text-align: center;
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 750;
+    }
+
+    .site-nav a:hover,
+    .site-nav a[aria-current="page"] {
+      color: #fff;
+      background: rgba(139, 92, 246, 0.24);
+    }
+
     @keyframes float {
       from { transform: translate3d(-1rem, -1rem, 0) scale(0.95); }
       to { transform: translate3d(1.5rem, 1.5rem, 0) scale(1.08); }
@@ -149,6 +183,12 @@
 <body>
   <div class="orb orb-one" aria-hidden="true"></div>
   <div class="orb orb-two" aria-hidden="true"></div>
+
+  <nav class="site-nav" aria-label="Main navigation">
+    <a href="index.html" aria-current="page">Home</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
+  </nav>
 
   <main>
     <div class="eyebrow">Welcome to the web</div>
